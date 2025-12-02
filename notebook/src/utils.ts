@@ -148,3 +148,25 @@ export const findRootAndTree = (
   };
   return [current, ...collect(current.id)];
 };
+
+/**
+ * Formats a number with K/M/B suffixes for better readability.
+ * Examples: 18000 -> "18K", 1500000 -> "1.5M", 2000000000 -> "2B"
+ */
+export const formatNumber = (value: number): string => {
+  if (value === 0) return "0";
+  
+  const absValue = Math.abs(value);
+  const sign = value < 0 ? "-" : "";
+  
+  if (absValue >= 1_000_000_000) {
+    return `${sign}${(absValue / 1_000_000_000).toFixed(1).replace(/\.0$/, "")}B`;
+  }
+  if (absValue >= 1_000_000) {
+    return `${sign}${(absValue / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  }
+  if (absValue >= 1_000) {
+    return `${sign}${(absValue / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
+  }
+  return `${sign}${absValue}`;
+};

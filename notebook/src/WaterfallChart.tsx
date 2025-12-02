@@ -1,6 +1,6 @@
 import ReactECharts from "echarts-for-react";
 import type { TraceRow } from "./types";
-import { buildTraceTree, treeToFlameData, getTreeMaxDepth } from "./utils";
+import { buildTraceTree, treeToFlameData, getTreeMaxDepth, formatNumber } from "./utils";
 
 const WaterfallChart = ({ traceRows }: { traceRows: TraceRow[] }) => {
   if (!traceRows || traceRows.length === 0) return null;
@@ -89,6 +89,10 @@ const WaterfallChart = ({ traceRows }: { traceRows: TraceRow[] }) => {
       show: false,
       max: maxLevel,
       inverse: true, // root at top
+      // Example: If Y-axis labels were shown, format them like this:
+      // axisLabel: {
+      //   formatter: (value: number) => formatNumber(value),
+      // },
     },
     series: [
       {
